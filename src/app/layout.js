@@ -35,13 +35,6 @@ export const metadata = {
     template: `%s | ${NOMBRE_CORTO}`,
   },
   description: SEO_DESCRIPCION_DESPACHO,
-  openGraph: {
-    title: NOMBRE_DESPACHO,
-    description: SEO_DESCRIPCION_DESPACHO,
-    siteName: NOMBRE_DESPACHO,
-    locale: "es_MX",
-    type: "website",
-  },
 };
 
 export const viewport = {
