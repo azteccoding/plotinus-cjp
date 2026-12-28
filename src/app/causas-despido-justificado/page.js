@@ -1,3 +1,4 @@
+import { socialMetadata } from "@/app/social";
 import Link from "next/link";
 import styles from "./causas.module.css";
 
@@ -5,12 +6,13 @@ export const metadata = {
   title: "Causas de despido justificado según la Ley Federal del Trabajo (art. 47)",
   description:
     "Lista de las causas por las que un patrón puede despedir sin responsabilidad conforme al artículo 47 de la Ley Federal del Trabajo, el aviso de rescisión y qué hacer si te despiden.",
-  alternates: { canonical: "/causas-despido-justificado" },
-  openGraph: {
-    title: "¿Tu despido fue justificado? Las causas del art. 47 LFT",
-    type: "article",
-    locale: "es_MX",
-  },
+  ...socialMetadata(
+    "/causas-despido-justificado",
+    "¿Tu despido fue justificado?",
+    "Consulta las causas del artículo 47 de la Ley Federal del Trabajo y qué hacer si recibes un aviso de rescisión.",
+    "Balanza de la justicia",
+    "article",
+  ),
 };
 
 const CAUSAS = [
