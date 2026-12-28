@@ -1,3 +1,4 @@
+import { socialMetadata } from "@/app/social";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./servicios.module.css";
@@ -7,6 +8,12 @@ export const metadata = {
   title: "Áreas de práctica",
   description:
     "Derecho laboral, derecho familiar, amparo y derecho civil y mercantil. Conoce cómo podemos ayudarte.",
+  ...socialMetadata(
+    "/servicios",
+    "Áreas de práctica de Plotinus",
+    "Conoce cómo podemos ayudarte en asuntos laborales, familiares, civiles y mercantiles, así como en juicios de amparo.",
+    "Fachada de columnas clásicas",
+  ),
 };
 
 export default function ServiciosPage() {
