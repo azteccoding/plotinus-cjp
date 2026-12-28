@@ -1,0 +1,24 @@
+name: Importar Plotinus
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar y guardar archivos
+        run: |
+          test -f cjp.tar || exit 0
+          tar -xf cjp.tar
+          git rm cjp.tar
+          git -c core.autocrlf=true add -f .
+          git rm --cached .github/workflows/import.yml
+          git write-tree
+          test "$(git write-tree)" = 075197f391b57b66da0eac4b4ea89c4a832bc588
+          git restore --staged .github/workflows/import.yml
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Importar archivos originales de Plotinus'
+          git push origin HEAD:main
