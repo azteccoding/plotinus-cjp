@@ -1,3 +1,4 @@
+import { socialMetadata } from "@/app/social";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./socio.module.css";
@@ -12,6 +13,12 @@ import {
 export const metadata = {
   title: `${SOCIO.nombre}, ${SOCIO.cargo}`,
   description: `${SOCIO.nombre}, ${SOCIO.cargo.toLowerCase()} de ${NOMBRE_DESPACHO}. ${SOCIO.especialidad}.`,
+  ...socialMetadata(
+    "/socio-fundador",
+    SOCIO.nombre + " | " + SOCIO.cargo,
+    SOCIO.especialidad + ". Conoce su trayectoria y su labor en " + NOMBRE_DESPACHO + ".",
+    SOCIO.nombre,
+  ),
 };
 
 const laboral = AREAS_PRACTICA.find((area) => area.especialidad);
