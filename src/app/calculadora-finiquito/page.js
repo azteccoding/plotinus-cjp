@@ -1,3 +1,4 @@
+import { socialMetadata } from "@/app/social";
 import Calculadora from "./Calculadora";
 import { WHATSAPP_LINK } from "@/constants/constants";
 import styles from "./calculadora.module.css";
@@ -6,14 +7,12 @@ export const metadata = {
   title: "Calculadora de finiquito y liquidación (México)",
   description:
     "Calcula gratis tu finiquito o liquidación conforme a la Ley Federal del Trabajo: aguinaldo, vacaciones, prima vacacional, prima de antigüedad, indemnización e ISR con las tablas del SAT.",
-  alternates: { canonical: "/calculadora-finiquito" },
-  openGraph: {
-    title: "¿Te despidieron? Calcula tu finiquito o liquidación",
-    description:
-      "Calculadora con fundamento en la LFT y tablas de ISR del SAT.",
-    type: "website",
-    locale: "es_MX",
-  },
+  ...socialMetadata(
+    "/calculadora-finiquito",
+    "Calculadora de finiquito y liquidación",
+    "Estima tu finiquito o liquidación en México con tu salario, antigüedad y prestaciones.",
+    "Revisión de documentos laborales",
+  ),
 };
 
 const jsonLd = {
