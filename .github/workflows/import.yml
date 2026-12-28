@@ -1,4 +1,4 @@
-name: Importar Plotinus
+name: Importar sitio Plotinus
 on:
   push:
     branches: [main]
